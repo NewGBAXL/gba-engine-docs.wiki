@@ -27,7 +27,7 @@ If using a standalone static handler, simply:
 
 ## Tech Specs
 Each LinkMessage has a Type ID, 2 bytes in size. Each byte in the 2-byte pair has a logical meaning.
-- The first byte corresponds to the handler, 64 different types: 0-63 (0x00-0x3F). 0x3F is reserved for system messages, DO NOT USE. One handler per class max.
+- The first byte corresponds to the handler, 64 different types: 0-63 (0x00-0x3F). 0x3F is reserved for system messages, DO NOT USE. One handler per class max. Handlers can be fully static and not tied to classes.
 - The second byte is the message itself, 32 different types per handler: 0-31 (0x00-0x1F).
 
 Message payload is where you send actual variables. Each message can handle up to 16 bytes, but do not pass unnecessary data back-and-forth since only 168bytes can be shared across all players per frame! Use bytes when possible instead of ints, as they only use 1/4 of the size. Messages without payloads (empty messages) are very efficient and should be preferred.
