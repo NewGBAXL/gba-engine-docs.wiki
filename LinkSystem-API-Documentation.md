@@ -113,8 +113,8 @@ Each LinkMessage has:
 * 2-byte message ID
 * Up to 16 bytes of payload data
 
-Payload bandwidth is shared across all players.
-It is limited to approximately 168 bytes per frame of payload data if only using maximum payload sizes.
+Payload bandwidth is shared across all players.  
+It is limited to approximately 168 bytes per frame of payload data if only using maximum payload sizes.  
 It is limited to approximately 120 events per frame if only using empty payloads.
 
 Recommendations:
