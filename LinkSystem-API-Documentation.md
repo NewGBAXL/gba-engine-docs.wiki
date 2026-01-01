@@ -55,55 +55,59 @@ Handlers are not global by default.
 * Destroying it unregisters it
 
 **Example reference** (GBAGrandPrix):
+```
 {
     gp::TrackSelect trackselect;
     LinkHandler<gp::TrackSelect> trackselect_reg(0x0100, trackselect);
     trackselect.execute();
 } 
+```
 
 > Note: Only one class instance per class can currently have a registered handler. This might be changed in the future.
 
 ## Message ID Layout
 Each LinkMessage has a 16-bit ID:  
-`0xHHMM`
+```
+`0xHHLL`
+```
 
 * HH – Handler ID (0–63 / 0x00-0x3F)
-* MM – Message ID (0–31 / 0x00-0x1F)
+* LL – Message ID (0–31 / 0x00-0x1F)
 
 Handler ID `0x3F` is reserved for internal system use and must not be used.
 
 **Example reference** (GBAGrandPrix):
-
+```
 LinkHandler<gp::TrackSelect> trackselect_reg(0x0100, trackselect);
-
-
-Messages sent by this handler include:
-`LinkHandler<gp::TrackSelect> trackselect_reg(0x0100, trackselect);`
+```
 
 Messages sent by this handler include:
+```
 0x0100  // request start
 0x0102  // cursor left
 0x0103  // cursor right
 0x0104  // send kart id
-
-0x0100  // request start
-0x0102  // cursor left
-0x0103  // cursor right
-0x0104  // send kart id
+```
 
 ### LinkMessage Basics
 #### Creating and Sending
+```
 LinkMessage msg((uint16_t)0x0103);
 msg.send();
+```
 
 Messages may optionally contain payload data.
 
 #### Payload Writing
+```
 msg.write_int(current_car);
 msg.send();
+```
 
 #### Payload Reading
+```
 int car = msg.read_int();
+```
 
 Reads must occur in the same order as writes.
 The internal read index advances automatically.
@@ -128,5 +132,5 @@ Handler ID 0x3F is reserved for LinkSystem internal traffic, including:
 * Getting player IDs
 
 User code must not register handlers or send messages using this ID.  
-If attempting to register a handler with this ID a Butano runtime error will display.
+Attempting to register a handler with this ID will cause a Butano runtime error will display.
 
