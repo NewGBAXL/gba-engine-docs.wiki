@@ -8,15 +8,42 @@ Usage images will be added in the future, as well as a tutorial on how to do the
 ## Setting up LinkSystem
 To use LinkSystem, place the .h & .cpp source files into their respective folders and ensure the `/src/link` folder is being compiled.
 
-Next, in your `main.cpp` add `#include "link/LinkSystem.h"`, and paste `LinkSystem::initialize();` after `bn::core::init();`.
+Next, in your `main.cpp` add:  
+`#include "link/LinkSystem.h"`
 
-Finally, before every `bn::core::update();` should be a `LinkSystem::update();`.
+After `bn::core::init();` call:  
+`LinkSystem::initialize();`
+
+Finally, before every `bn::core::update();` call:  
+`LinkSystem::update();`
 
 After these steps are complete your project will be all ready to go!
 
+> Note: Remember to include `link/LinkSystem.h` and call `LinkSystem::update();` every random place in the code you have Butano updating!
+
 ## Registering a Handler
+Handlers define which object (or static function) receives incoming messages for a given Message Top ID (the upper byte).
+
+Each handler ID may only be registered once at any given time.
+
+Include:
+`#include "link/LinkHandler.h"`
+
+### Class-bound Handlers
+1. Declare a global instance pointer specialization:
+ `template<> Example* LinkHandler<Example>::instance = nullptr;`
+
+2. Register the handler after the object is instantiated:
+ `LinkHandler<Example> example_handler(0x0500, example_instance);`  
+ In this example, Message Top ID 0x05 is being registered to the Example class.
+
 To register a handler in class `Example` with instance name `example_instance`, series 0x05xx,
 - Include LinkHandler: `#include "link/LinkHandler.h"`
+
+### Static / Standalone Handlers
+Handlers may also be registered without a class instance.  
+Todo
+
 
 If using a handler that's part of a class:
 - Create a global pointer: `template<> gp::Example* LinkHandler<gp::Example>::instance = nullptr;`
