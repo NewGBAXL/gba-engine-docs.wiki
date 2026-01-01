@@ -7,7 +7,9 @@ LinkSystem communication is **event-based**, not state-based.
 You do **not** share memory or variables between players.
 Instead, you send **small messages** that represent _events_ (button presses, selections, confirmations), and each player updates their own local state when they receive them.
 
-> Note: you are allowed to abstract LinkSystem to semi-automatically update variables with high-level generic game objects. This is advanced and unnecessary for most GBA games.
+> Note: You are allowed to abstract LinkSystem to semi-automatically update variables with high-level generic game objects. This is advanced and unnecessary for most GBA games.
+
+> Note: This guide uses "magic numbers" for the message IDs, but they can also be made into enums if preferred.
 
 ## High-Level Flow
 
